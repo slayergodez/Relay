@@ -1,0 +1,13 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+  <PropertyGroup>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <OutputName>Relay-Setup</OutputName>
+    <DefineConstants>Payload=$(Payload);Generated=$(Generated);AppVersion=$(Version)</DefineConstants>
+    <Cultures>ru-RU</Cultures>
+    <!-- All files deliberately belong to the current user, including during an upgrade. -->
+    <SuppressIces>ICE91</SuppressIces>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="WixToolset.UI.wixext" Version="5.0.2" />
+  </ItemGroup>
+</Project>

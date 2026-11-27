@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <RuntimeIdentifier>win-x64</RuntimeIdentifier>
+    <ApplicationIcon>Relay.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <DebugType>embedded</DebugType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.ServiceProcess.ServiceController" Version="10.0.0" />
+    <Resource Include="Relay.ico" />
+    <InternalsVisibleTo Include="Relay.Smoke" />
+    <AssemblyMetadata Include="ReleaseFeed" Value="$(ReleaseFeed)" />
+    <AssemblyMetadata Include="ServicePayload" Value="$(PublishSingleFile)" />
+    <EmbeddedResource Include="engine.sha256" />
+    <EmbeddedResource Include="Flowseal.options" />
+    <EmbeddedResource Include="../../configs/lists/*.txt" LogicalName="Relay.ConfigLists.%(Filename)%(Extension)" />
+    <Content Include="../../engine/*;../../configs/*;../../configs/lists/*;../../licenses/*">
+      <Link>%(RelativeDir)%(Filename)%(Extension)</Link>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+    </Content>
+    <Content Update="../../engine/*" Link="engine/%(Filename)%(Extension)" />
+    <Content Update="../../configs/*" Link="configs/%(Filename)%(Extension)" />
+    <Content Update="../../configs/lists/*" Link="configs/lists/%(Filename)%(Extension)" />
+    <Content Update="../../licenses/*" Link="licenses/%(Filename)%(Extension)" />
+  </ItemGroup>
+</Project>

@@ -1,239 +1,151 @@
-<div align="center">
+# Relay
 
-# <img src="https://cdn-icons-png.flaticon.com/128/5968/5968756.png" height=28 /> <a href="https://github.com/Flowseal/">Flowseal</a><a href="https://github.com/Flowseal/zapret-discord-youtube">/zapret-discord-youtube</a> <img src="https://cdn-icons-png.flaticon.com/128/1384/1384060.png" height=28 />
+<p>
+  <img src="src/Relay/Assets/relay-mark.svg" alt="Relay" width="28" align="left">
+  <strong>Relay</strong> — настольное приложение для Windows 10 и 11 (x64) для настройки, проверки и запуска сетевых профилей на базе <code>winws</code>. Является модифицированным форком проекта <a href="https://github.com/Flowseal/zapret-discord-youtube">Flowseal/zapret-discord-youtube</a> (на основе релиза <code>1.10.4</code>) с графическим интерфейсом на WPF, службой Windows и встроенным локальным MTProto-прокси для Telegram Desktop.
+</p>
 
-**NEW**: Ускорение Telegram Desktop - https://github.com/Flowseal/tg-ws-proxy  
-Альтернатива https://github.com/bol-van/zapret-win-bundle  
-Также вы можете материально поддержать оригинального разработчика zapret [тут](https://github.com/bol-van/zapret?tab=readme-ov-file#%D0%BF%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D1%82%D1%8C-%D1%80%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%87%D0%B8%D0%BA%D0%B0)
-</div>
+## Возможности
 
-> [!CAUTION]
->
-> ### ФЕЙКИ
-> Я не веду никакие другие страницы/группы в телеграм/ютуб каналы  
-> Если вы наткнулись на что-то вне этой страницы гитхаба, что распространяется от моего лица - **ФЕЙК**.
+- **Профили и стратегии Flowseal** — 22 стратегии из [Flowseal 1.10.4](https://github.com/Flowseal/zapret-discord-youtube/releases/tag/1.10.4) (`General (Original)`, `ALT`, `ALT2–ALT13`, `EXP`, `FAKE TLS AUTO`, `SIMPLE FAKE`) и 3 стартовых профиля Relay (`General.cfg`, `Alternate.cfg`, `Simple.cfg`), поддержка пользовательских `.cfg`-профилей и списков доменов/IP.
+- **Проверка доступности сайтов** — параллельная проверка конечных точек Discord, YouTube и X для активного профиля, настраиваемый интервал проверок и последовательный перебор всех профилей одной кнопкой.
+- **Локальный режим и служба Windows** — запуск в пользовательской сессии (с треем и восстановлением состояния) или установка автономной службы `RelayDesktopEngine`, работающей с загрузки Windows.
+- **Встроенный MTProto-прокси для Telegram** — локальный прокси (`127.0.0.1:1443`) с маршрутизацией в дата-центры Telegram через WebSocket поверх TLS и опциональным TCP fallback, основанный на протоколе [Flowseal/tg-ws-proxy](https://github.com/Flowseal/tg-ws-proxy/tree/9f71904e1a4a282fd9e5044bbb71d59f4d30576b).
+- **Расширенные инструменты** — независимая настройка Game Filter (TCP/UDP) для профилей Flowseal, переключение и обновление IPSet Filter, проверка SHA-256 файлов движка и диагностика WinDivert/winws, очистка кэша Discord и веб-кэша Steam.
+- **Интерфейс и обновления** — светлая и тёмная темы, четыре акцентных цвета, русский и английский языки, автообновление по `release.json` (ZIP и MSI с проверкой SHA-256).
 
-> [!IMPORTANT]
-> Все исполняемые и системные файлы в папке [`bin`](./bin) взяты из [zapret-win-bundle/zapret-winws](https://github.com/bol-van/zapret-win-bundle/tree/master/zapret-winws) и [zapret/releases](https://github.com/bol-van/zapret/releases). Вы можете это проверить с помощью хэшей/контрольных сумм.
->
-> #### Проверяйте, что запускаете, используя сборки из интернета, и не используйте Яндекс Поиск! Он часто предлагает вредоносы по первым ссылкам, а настоящий репозиторий скрыт.  
+## Скриншоты
 
-> [!WARNING]
->
-> ### АНТИВИРУСЫ
-> WinDivert может вызвать реакцию антивируса.  
-> WinDivert - это инструмент для перехвата и фильтрации трафика, необходимый для работы zapret.
-> Он может использоваться как хорошими, так и плохими программами, но сам по себе не является вирусом.
->
-> **Выдержка из [`readme.md`](https://github.com/bol-van/zapret-win-bundle/blob/master/readme.md#%D0%B0%D0%BD%D1%82%D0%B8%D0%B2%D0%B8%D1%80%D1%83%D1%81%D1%8B) репозитория [bol-van/zapret-win-bundle](https://github.com/bol-van/zapret-win-bundle)*
->
-> Некоторые антивирусы склонны относить файлы WinDivert к классам повышенного риска или хакерским инструментам. Происходит удаление файла и помещение его в карантин. При этом детект обязательно имеет название `WinDivert` или `Not-a-virus:RiskTool.Multi.WinDivert`
->
-> Добавьте папку с запретом в исключения антивируса, либо отключите детектирование PUA (потенциально нежелательных приложений). Например, в касперском есть галочка "Обнаруживать легальные приложения, которые злоумышленники часто используют для нанесения вреда". При аккуратной и правильной настройке исключений - рекомендуется настроить исключение, но если вы не до конца понимаете что делаете - рекомендуется отключить детект PUA.
+| Главная (светлая тема) | Главная (тёмная тема) |
+| --- | --- |
+| ![Главная — светлая тема](docs/screenshots/home-light.png) | ![Главная — тёмная тема](docs/screenshots/home-dark.png) |
 
-## ⚙️Использование
+| Расширенные | Настройки |
+| --- | --- |
+| ![Расширенные](docs/screenshots/advanced-light.png) | ![Настройки](docs/screenshots/settings-light.png) |
 
-1. Включите Безопасный DNS (Secure DNS)
-    * В Chrome - "Использовать безопасный DNS", и выбрать поставщика услуг DNS (выбрать вариант, отличный от варианта "Поставщик по умолчанию")
-    * В Firefox - "DNS через HTTPS", выбрать режим "Персональный", затем "Выбрать провайдера/поставщика" и вписать URL поставщика вручную. Например, можно использовать `https://dns.google/dns-query` (т.к. поставщик Cloudflare может быть заблокирован)
-    * В Windows 11 поддерживается включение Secure DNS прямо в настройках ОС - [инструкция тут](https://remontka.pro/dns-over-https-windows-11/). Рекомендуется, если вы пользуетесь Windows 11
-    * Если у вас роутер Keenetic, включите в настройках роутера опцию "Транзит запросов". Отключение этой опции может привести к проблемам при настройке и использовании Secure DNS на компьютере
+## Установка и запуск
 
-2. Скачайте архив (zip/rar) со [страницы последнего релиза](https://github.com/Flowseal/zapret-discord-youtube/releases/latest)
+Собранные дистрибутивы (с включённой средой .NET) можно получить на странице **Releases** либо собрать локально из исходного кода с помощью `build.ps1`.
 
-3. Зайдите в свойства скачанного архива и поставьте галочку "Разблокировать". Если вы используете архиватор 7-Zip или PeaZip, этот шаг можно пропустить
+- **Portable (`Relay-<version>-win-x64-portable.zip`)** — распакуйте архив в доступную для записи папку и запустите `Relay.exe`. Каталоги `engine` и `configs` должны находиться рядом с исполняемым файлом; настройки сохраняются в `data/settings.json`.
+- **Setup (`Relay-<version>-win-x64-setup.msi`)** — установщик WiX для текущего пользователя (по умолчанию `%LOCALAPPDATA%\Programs\Relay`, с возможностью выбора папки и ярлыком в меню «Пуск»). Настройки сохраняются в `%LOCALAPPDATA%\RelayDesktop\data`.
 
-4. Распакуйте содержимое архива по пути, который не содержит кириллицу/спец. символы
+### Локальный запуск и служба Windows
 
-5. Запустите нужный файл
-    * Узнать рабочую стратегию: **`service.bat`** -> `Run Tests` -> `Standard tests` -> `All configs`
-    * Поставить на автозапуск: **`service.bat`** -> `Install Service` -> *Выбираете подходящую стратегию*
+| Режим | Используемый профиль | Когда работает |
+| --- | --- | --- |
+| **Запустить локально** | Выбранный на вкладке «Главная». | Пока запущен Relay (в том числе в трее). |
+| **Служба Windows** | Снимок профиля и списков на момент установки службы. | С загрузки Windows, даже после выхода из Relay. |
 
-## ℹ️Краткие описания файлов
+Чтобы установить службу, остановите локальный движок, выберите нужный профиль на главной странице и нажмите **Расширенные → Установить службу**. Перед ручным запуском или пакетной проверкой профилей службу необходимо остановить.
 
-- [**`general.bat ...`**](./general.bat) - запуск стратегии вручную
+### Прокси Telegram
 
-  Запуск вручную можно использовать для проверки работоспособности стратегий. Работоспособность той или иной стратегии зависит от многих факторов. **Пробуйте разные стратегии (ALT, FAKE и другие), пока не найдёте рабочее для вас решение**
+1. Откройте вкладку **Telegram** и нажмите **Запустить прокси**.
+2. Нажмите **Открыть в Telegram** или настройте MTProto вручную (`127.0.0.1`, порт и ключ со вкладки).
+3. Если включён параметр **Запуск с Windows** в настройках, прокси запускается автоматически вместе с приложением.
 
-- [**`service.bat`**](./service.bat) - установка в автозапуск и другие функции:
-  - <ins>**`Install Service`** - установка любой стратегии в автозапуск (services.msc)</ins>
-  - **`Remove Services`** - удаление стратегии и WinDivert из служб
-  - **`Check Status`** - проверка статуса обхода и служб (стратегии на автозапуске и WinDivert)
-  - **`Game Filter`** - переключение режима обхода для игр (и других сервисов, использующих UDP и TCP на портах выше 1023).  
-  **После переключения требуется перезапуск стратегии.**  
-  В скобках указан текущий статус (включено/выключено).
-  - **`IPSet Filter`** - переключение режима обхода сервисов из `ipset-all.txt`.  
-  Полезно при тестировании, если не работает ресурс, который без zapret работает  
-  В скобках указан текущий статус:
-    - `none` - никакие айпи не попадают под проверку
-    - `loaded` - айпи проверяется на вхождение в список
-    - `any` - любой айпи попадает под фильтр  
-  - **`Auto-Update Check`** - Вкл/Выкл автоматическую проверку на обновления
-  - **`Replace active fakes`** - Заменить указанный используемый фейк на другой из папки `bin`
-  - **`Update IPSet List`** - обновление списка `ipset-all.txt` актуальным из репозитория
-  - **`Update Hosts File`** - обновление файла hosts <ins>**для починки веб версии телеграма и подключения к голосовому чату Discord**</ins>
-  - **`Check for Updates`** - проверка на обновления
-  - **`Run Diagnostics`** - диагностика на распространённые причины, по которым zapret может не работать.  
-  В конце можно очистить кэш <img src="https://cdn-icons-png.flaticon.com/128/5968/5968756.png" height=11 /> `Discord`, что может помочь, если он неожиданно перестал работать
-  - **`Run Tests`** - запуск утилиты для проверки стратегий на работоспособность:
-    - `Standard tests` - проверка сайтов из `utils/targets.txt`
-    - `DPI checkers` - проверка DPI на различных провайдерах (Cloudflare, Amazon и др.)
+## Профили и проверка сайтов
 
+JSON-конфигурации хранятся в [configs](configs/). Пользовательские списки доменов и IP находятся в [configs/lists](configs/lists/) (`list-general-user.txt`, `list-exclude-user.txt`, `ipset-exclude-user.txt`, `ipset-all.txt`).
 
-## ☑️Распространенные вопросы и проблемы
+<details>
+<summary>Параметры пользовательских профилей Relay и стратегий Flowseal</summary>
 
-### После запуска скрипта `general*` ничего не происходит
+| Поле | Назначение |
+| --- | --- |
+| `strategy` | `multisplit`, `fakedsplit`, `fake` или `flowseal`. |
+| `domains` | Список доменов для правил HTTP, TLS и QUIC (для стратегий Relay). |
+| `repeats` | Число повторов (`1..20`). |
+| `splitPosition` | Позиция разделения TCP (`1..100`). |
+| `voice` | Правило Discord/STUN для голосовых UDP-портов. |
+| `flowseal.gameTcp`, `flowseal.gameUdp` | Игровые порты/диапазоны (`12` по умолчанию — фильтр выключен). |
+| `descriptionRu`, `descriptionEn` | Локализованные подписи профиля. |
 
-- После запуска стратегии (отдельным bat файлом, не через service), должен открыться winws.exe (обход), который можно увидеть в панели задач.  
-Если этого не произошло, то см. [#522](https://github.com/Flowseal/zapret-discord-youtube/issues/522)
+Для стратегий Flowseal допустимые аргументы командной строки ограничены белым списком [Flowseal.options](src/Relay/Flowseal.options).
 
-### Ни одна стратегия не подходит
-- Запустите командную строку от имени администратора
-- Последовательно введите команды в консоль:
+</details>
 
-    `netsh winsock reset`
-  
-    `netsh int ip reset all`
-  
-    `netsh winhttp reset proxy`
-  
-    `ipconfig /flushdns`
-  
-- Перезагрузите компьютер
+Проверка сайтов открывает три прямых HTTPS-соединения без использования прокси: Discord (`discord.com/api/v10/gateway`), YouTube (`www.youtube.com/generate_204`) и X (`x.com/robots.txt`).
 
-### Не работает телеграм (веб версия)
-Запустите **`service.bat`**, выберите пункт **`Update hosts file`**. После чего, если ваш hosts будет неактуальным, то Вам будет предложено обновить его самостоятельно:  
-  - Скопируйте весь текст из открывшегося блокнота
-  - Откройте файл `hosts` в появившейся папке с помощью текстового редактора, открытого от имени администратора
-  - Добавьте в конец файла `hosts` то, что скопировали (или замените, если до этого Вы уже добавляли подобное)
-  - Сохраните и перепроверьте подключение. Если не работает - убедитесь, что файл `hosts` действительно сохранился.
+## Сборка из исходного кода
 
-#### Работа не гарантирована. Если не помогло - используйте [Desktop версию](https://github.com/telegramdesktop/tdesktop/releases) с [локальным прокси](https://github.com/Flowseal/tg-ws-proxy) или любыми публичными.
+Требования: Windows x64, [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) и доступ к NuGet для восстановления зависимостей (`System.ServiceProcess.ServiceController` и `WixToolset.Sdk` / `WixToolset.UI.wixext`).
 
-### Обход не работает / перестал работать
+### Сборка решения и дистрибутивов
 
-> [!IMPORTANT]
-> **Стратегии со временем могут переставать работать.**
-> Определенная стратегия может работать какое-то время, но со временем она может переставать работать из-за обнаружения.
-> В репозитории представлены множество различных стратегий для обхода. Если ни одна из них вам не помогает, то вам необходимо создать новую, взяв за основу одну из представленных здесь и изменив её параметры.
-> Информацию про параметры стратегий вы можете найти [тут](https://github.com/bol-van/zapret/blob/master/docs/readme.md#nfqws).
+```powershell
+# Сборка решения (приложение и smoke-тесты)
+dotnet build Relay.sln -c Release
 
-- Проверьте, чтобы не было ошибок в `service.bat` -> `Run Diagnostics`
-
-- Убедитесь, что адрес ресурса записан в списках доменов или IP
-
-- Проверьте другие стратегии (**`ALT`**/**`FAKE`** и другие)
-
-- Попробуйте полную переустановку (см. раздел ниже)
-
-- См. [#765](https://github.com/Flowseal/zapret-discord-youtube/issues/765)
-
-### Как переустановить/обновить полностью?
-- Сохраните ресурсы/данные, которые вы сами добавляли
-- Перезапустите устройство
-- `service.bat` -> `Remove Services`
-- `service.bat` -> `Run Diagnostics` (если есть ошибки - устраните их) -> в конце Y
-- Удалите папку с запретом
-- Скачайте последнюю версию [со страницы релизов](https://github.com/Flowseal/zapret-discord-youtube/releases) (`zapret-discord-youtube-...`)
-- Нажмите пкм по архиву -> свойства. Если снизу справа есть галочка разблокировать, то нажмите на неё -> применить -> ОК
-- Распакуйте в новую папку в корне диска (без спец. символов и пробелов)
-- Далее пробуйте запускать различные `general` скрипты (стратегии). Проверьте доступность интернет ресурсов - если не работают, то закрывайте программу (в панели задач иконка замочка) и пробуйте другую стратегию
-- Как найдёте рабочую стратегию, можете поставить её на автозапуск: `service.bat` -> `Install Service` -> выбираете нужную
-
-### Не работает игра/приложение с включённым запретом
-
-- Проверьте, что в service.bat `Game Filter` **`disabled`**, а `IPSet Filter` **`none`**. Иначе это может затронуть доступность ресурсов, которых вы не ожидали.
-
-### Античит ругается на WinDivert
-
-- Прочитайте инструкцию тут - https://github.com/bol-van/zapret-win-bundle/tree/master/windivert-hide
-
-### Требуется цифровая подпись драйвера WinDivert (Windows 7)
-
-- Замените файлы `WinDivert.dll` и `WinDivert64.sys` в папке [`bin`](./bin) на одноименные из [zapret-win-bundle/win7](https://github.com/bol-van/zapret-win-bundle/tree/master/win7)
-
-### При удалении с помощью [**`service.bat`**](./service.bat), WinDivert остается в службах
-
-1. Узнайте название службы с помощью команды, в командной строке Windows (Win+R, `cmd`):
-
-```cmd
-driverquery | find "Divert"
+# Сборка автономного Portable ZIP, установщика MSI и release.json в папку builds/
+.\build.ps1
 ```
 
-2. Остановите и удалите службу командами:
+Версия задаётся в [Directory.Build.props](Directory.Build.props) или параметром `-Version`. Для встраивания HTTPS-источника обновлений передайте `-UpdateFeed`:
 
-```cmd
-sc stop название_из_первого_шага
-
-sc delete название_из_первого_шага
+```powershell
+.\build.ps1 -Version 0.4.12 -UpdateFeed 'https://example.com/relay/release.json'
 ```
 
-### Не работает <img src="https://cdn-icons-png.flaticon.com/128/1384/1384060.png" height=18 /> YouTube
+### Автоматические проверки
 
-- Убедитесь что вы настроили [Secure DNS](#%EF%B8%8Fиспользование). Без этого сайт ютуба может писать "нет интернета", или вовсе не будет работать
-- Вместо видео отображается надпись "Этот контент недоступен. Повторите попытку позже" - отключите блокировщик рекламы
-- Сайт открывается, но загрузка видео сильно тормозит, либо видео не грузится совсем - работа российских серверов ютуба нарушена, прочтите [этот комментарий](https://github.com/Flowseal/zapret-discord-youtube/discussions/251#discussioncomment-19621478)
-- Вы заблокировали у себя российские серверы YouTube, но это не помогло - измените стратегию обхода, проверьте что запрет запущен
-- См. также [#251](https://github.com/Flowseal/zapret-discord-youtube/discussions/251)
+Проект [tests/Smoke](tests/Smoke/) проверяет профили Flowseal 1.10.4, целостность сборок ZIP/MSI, обновление и откат portable-версии, IPC пакетной проверки и локальный MTProto-прокси:
 
-### Не работает <img src="https://cdn-icons-png.flaticon.com/128/5968/5968756.png" height=18 /> Discord
+```powershell
+# Локальные тесты MTProto-прокси (WebSocket и TCP)
+dotnet run --project tests/Smoke -c Release -- --telegram
 
-- Убедитесь что вы настроили [Secure DNS](#%EF%B8%8Fиспользование)
-- Желательно сначала узнать, на какой стратегии открывается сайт YouTube. Запустите эту стратегию.
-- Запустите `service.bat` -> `Run Diagnostics` и выполните там очистку кэша Discord.
-- Проверьте приложение Discord. Помогла ли очистка кэша?
-- Проверьте Discord в браузере: https://discord.com/app. В браузере работает? Если работает, то можете пользоваться в нём.
-- Если Discord и в браузере не работает, то пробуйте ещё раз все стратегии. Бывает такое, что на одной стратегии YouTube работает, а Discord нет.
-- См. также [#252](https://github.com/Flowseal/zapret-discord-youtube/discussions/252)
+# Проверка собранных артефактов release.json (добавьте --dry-run для проверки аргументов через Relay.exe)
+dotnet run --project tests/Smoke -c Release -- builds/release.json
 
-### Не работает <img src="https://cdn-icons-png.flaticon.com/128/5968/5968804.png" height=18 /> Telegram
+# Проверка SHA-256 файлов движка, аргументов и именованного канала Relay.exe
+dotnet run --project tests/Smoke -c Release -- --engine-only
+```
 
-- Используйте программу [tg-ws-proxy](https://github.com/Flowseal/tg-ws-proxy)
-- Или используйте бесплатные MTProto прокси из интернета
+Дополнительные ключи: `--telegram-live` (проверка MTProto с DC2 Telegram), `--network` (живые HTTPS-проверки сайтов), `--live-engine` (живой запуск с UAC).
 
-### Не работает <img src="https://cdn-icons-png.flaticon.com/128/174/174872.png" height=18 /> Spotify
+### Пересборка нативного движка
 
-- С помощью zapret нельзя починить Spotify, он сам заблокировал российских пользователей. В Discussions можно найти другие способы починки Spotify, но к zapret они не имеют никакого отношения, и помощь по ним в issues не предоставляется.
+Интерфейс запускает нативный модуль `engine/Relay.exe` (ядро `winws` на C с мостом именованного канала из [native/relay-engine](native/relay-engine/)). Для обычной сборки ZIP/MSI используется готовый бинарный файл, контрольная сумма которого проверяется через [engine.sha256](src/Relay/engine.sha256). При пересборке с помощью Cygwin (`gcc`, `binutils`, `zlib-devel`, Win32 headers) и исходников [bol-van/zapret](https://github.com/bol-van/zapret/tree/c849e55ef0f1c244206f5a05ff7b1ab41a3824ee) обновите хэш `Relay.exe` в `src/Relay/engine.sha256`.
 
-### Не работают игры
+### Импорт профилей Flowseal
 
-Есть много разных игр. Исследовать и чинить каждую из них нет возможности.
+Для воспроизведения импорта стратегий и списков из локальной копии Flowseal `1.10.4`:
 
-Наиболее универсальный рецепт такой:
-- через `service.bat` обновите ipset и включите `Game Filter`
-- если это не поможет, то попробуйте также включить настройку `ipset any`
+```powershell
+node tools/import-flowseal.mjs <путь-к-копии-Flowseal-1.10.4>
+```
 
-Но помните, что при включении `ipset any` появятся проблемы с открытием многих сайтов. Чтобы этого избежать, не используйте `ipset any` на постоянной основе. Вместо этого нужно выяснить все IP-адреса и домены, которые используются игрой, и добавить их в `ipset-all.txt` и в `list-general-user.txt` соответственно.
+## Структура репозитория
 
-Игра работает, но большой пинг? Выясните всё то же самое, но вместо этого добавьте IP-адреса в `ipset-exclude-user.txt`, а домены в `list-exclude-user.txt`
+```text
+Relay/
+├── configs/                # Профили (.cfg) и пользовательские списки (configs/lists/)
+├── docs/screenshots/       # Скриншоты интерфейса
+├── engine/                 # Нативный Relay.exe, WinDivert, cygwin1.dll, списки и .bin образцы
+├── licenses/               # Тексты лицензий и перечень компонентов (Sources.txt)
+├── native/relay-engine/    # IPC-адаптация winws и скрипт нативной сборки
+├── packaging/              # WiX-проект и манифест MSI-установщика
+├── src/Relay/              # Исходный код WPF-приложения и MTProto-прокси
+├── tests/Smoke/            # Smoke-тесты профилей, обновлений, IPC и MTProto
+├── tools/                  # Скрипт импорта стратегий из Flowseal
+├── build.ps1               # Скрипт публикации Portable ZIP, MSI и release.json
+├── Directory.Build.props   # Общие свойства и версия сборки
+├── LICENSE                 # Лицензия MIT и уведомления об авторстве
+└── Relay.sln               # Решение Visual Studio / MSBuild
+```
 
-Если и это не помогло, создайте ветку обсуждений в разделе [Discussions](https://github.com/Flowseal/zapret-discord-youtube/discussions) (не в issues) и ждите помощи от других игроков.
+## Лицензии и авторство
 
-### Не нашли своей проблемы
+Relay основан на проектах и компонентах:
 
-- Создайте её [тут](https://github.com/Flowseal/zapret-discord-youtube/issues)
+- **[Flowseal/zapret-discord-youtube](https://github.com/Flowseal/zapret-discord-youtube)** — стратегии, списки, пакетные образцы и бинарное окружение ([Flowseal.txt](licenses/Flowseal.txt), MIT).
+- **[Flowseal/tg-ws-proxy](https://github.com/Flowseal/tg-ws-proxy)** — архитектура и протокол маршрутизации MTProto через WebSocket ([TgWsProxy.txt](licenses/TgWsProxy.txt), MIT).
+- **[bol-van/zapret](https://github.com/bol-van/zapret)** (`winws`) — ядро обработки пакетов (MIT).
+- **[basil00/WinDivert](https://github.com/basil00/WinDivert)** — драйвер перехвата трафика ([WinDivert.txt](licenses/WinDivert.txt), LGPLv3 / GPLv2).
+- **Cygwin 3.4.10**, **zlib 1.4**, **.NET / WPF** — уведомления и полные тексты лицензий находятся в [licenses/Sources.txt](licenses/Sources.txt).
 
-## 🗒️Добавление адресов прочих ресурсов
-
-Список адресов для обхода можно расширить, добавляя их в:
-- **`list-general-user.txt`** для доменов (поддомены автоматически учитываются)
-- **`list-exclude-user.txt`** для исключения доменов (например, если айпи сети указан в `ipset-all.txt`, но конкретный домен из этой сети не надо фильтровать)
-- **`ipset-all.txt`** для IP и подсетей
-- **`ipset-exclude-user.txt`** для исключения IP и подсетей
-  - Файлы **`*-user.txt`** автоматически создадутся при первом запуске `zapret` или `service.bat`
-
-## ⭐Поддержка проекта
-
-Вы можете поддержать проект, поставив :star: этому репозиторию (сверху справа этой страницы)
-
-Также вы можете материально поддержать оригинального разработчика zapret [тут](https://github.com/bol-van/zapret?tab=readme-ov-file#%D0%BF%D0%BE%D0%B4%D0%B4%D0%B5%D1%80%D0%B6%D0%B0%D1%82%D1%8C-%D1%80%D0%B0%D0%B7%D1%80%D0%B0%D0%B1%D0%BE%D1%82%D1%87%D0%B8%D0%BA%D0%B0)
-
-## ⚖️Лицензирование
-
-Проект распространяется на условиях лицензии [MIT](https://github.com/Flowseal/zapret-discord-youtube/blob/main/LICENSE.txt)
-
-## 🩷Благодарность участникам проекта
-
-[![Contributors](https://contrib.rocks/image?repo=Flowseal/zapret-discord-youtube)](https://github.com/Flowseal/zapret-discord-youtube/graphs/contributors)
-
-💖 Отдельная благодарность разработчику [zapret](https://github.com/bol-van/zapret) - [bol-van](https://github.com/bol-van)
+> [!NOTE]
+> WinDivert использует драйвер перехвата пакетов Windows и может вызывать ложные срабатывания антивирусов. Контрольные суммы всех файлов в `engine/` зафиксированы в [src/Relay/engine.sha256](src/Relay/engine.sha256) и проверяются перед каждым запуском.

@@ -1,3 +1,28 @@
-*.bat text eol=crlf
+# Normalize source line endings while preserving upstream SHA-256 bytes in engine/.
+*.cs text eol=lf
+*.xaml text eol=lf
+*.csproj text eol=lf
+*.wixproj text eol=lf
+*.wxs text eol=lf
+*.props text eol=lf
+*.sln text eol=crlf
 *.ps1 text eol=crlf
-*.txt text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.cfg text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+*.mjs text eol=lf
+*.c text eol=lf
+*.h text eol=lf
+*.rc text eol=lf
+*.svg text eol=lf
+*.sha256 text eol=lf
+*.options text eol=lf
+*.manifest text eol=lf
+*.marker text eol=lf
+*.png binary
+*.ico binary
+configs/lists/*.txt text eol=crlf
+licenses/*.txt -text
+engine/** -text

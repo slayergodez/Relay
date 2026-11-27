@@ -1,0 +1,37 @@
+Relay Desktop - upstream components
+
+The Relay WPF application, profile reader, process manager, probes and updater are developed in this repository.
+The three Relay starter profiles adapt selected rules from general, general (ALT) and general (SIMPLE FAKE).
+The 22 additional General configurations port all general*.bat commands in Flowseal 1.10.4.
+The rule order, repeated arguments, default game ports, host/IP lists and packet samples follow this release.
+User list seeds follow service.bat. Original notices are provided in Flowseal.txt.
+Source snapshot of strategies, lists, packet samples and native binaries:
+https://github.com/Flowseal/zapret-discord-youtube/tree/176f56dc3f11ce5915c26abcdde903f93d835b64
+
+Relay Engine is compiled from the winws sources with Relay's lifecycle, named-pipe bridge and resources.
+The adaptation and build script are in native/relay-engine.
+Winws (zapret, MIT), pinned source commit:
+https://github.com/bol-van/zapret/tree/c849e55ef0f1c244206f5a05ff7b1ab41a3824ee
+Windows distribution and build instructions:
+https://github.com/bol-van/zapret-win-bundle
+
+WinDivert (unmodified DLL and Windows driver), source and licenses:
+https://github.com/basil00/WinDivert
+See WinDivert.txt for the full upstream terms.
+
+Cygwin 3.4.10 runtime, corresponding source:
+https://github.com/cygwin/cygwin/tree/cygwin-3.4.10
+The Cygwin notices and LGPLv3/GPLv3 text are included alongside this file.
+
+Relay Engine links zlib 1.4 statically. The original notice is included in Zlib.txt.
+https://github.com/madler/zlib/tree/v1.4
+
+Microsoft .NET / Windows Desktop runtime:
+https://github.com/dotnet/runtime
+https://github.com/dotnet/wpf
+See DotNet.txt, DotNet-notices.txt and WindowsDesktop.txt for notices.
+
+Relay's local MTProto module follows the wire protocol and Telegram DC routing
+of Flowseal tg-ws-proxy, rewritten in C# with .NET sockets and WebSockets.
+https://github.com/Flowseal/tg-ws-proxy/tree/9f71904e1a4a282fd9e5044bbb71d59f4d30576b
+See TgWsProxy.txt for the original MIT notice.

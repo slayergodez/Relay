@@ -1,0 +1,42 @@
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package Name="Relay" Manufacturer="Relay Desktop" Version="$(var.AppVersion)" UpgradeCode="0EACBB99-9369-4BCE-90F3-220634020618"
+           Scope="perUser" Language="1049" Codepage="1251" InstallerVersion="500">
+    <MajorUpgrade DowngradeErrorMessage="Уже установлена более новая версия Relay." Schedule="afterInstallInitialize"/>
+    <MediaTemplate EmbedCab="yes" CompressionLevel="low"/>
+    <Icon Id="RelayIcon" SourceFile="../src/Relay/Relay.ico"/>
+    <Property Id="ARPPRODUCTICON" Value="RelayIcon"/>
+    <Property Id="INSTALLFOLDER" Secure="yes"/>
+    <Property Id="PREVIOUSINSTALLFOLDER">
+      <RegistrySearch Id="FindRelayInstallFolder" Root="HKCU" Key="Software\RelayDesktop\Installer"
+                      Name="InstallFolder" Type="raw" Bitness="always64"/>
+    </Property>
+    <SetProperty Id="INSTALLFOLDER" Value="[PREVIOUSINSTALLFOLDER]" Before="CostFinalize"
+                 Condition="NOT INSTALLFOLDER AND PREVIOUSINSTALLFOLDER"/>
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsDir" Name="Programs"><Directory Id="INSTALLFOLDER" Name="Relay">
+        <Directory Id="ConfigDir" Name="configs"><Directory Id="ListsDir" Name="lists"/></Directory><Directory Id="EngineDir" Name="engine"/><Directory Id="LicenseDir" Name="licenses"/>
+      </Directory></Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder"/>
+    <Component Id="StartMenu" Directory="ProgramMenuFolder" Guid="DEA15221-F4D2-4953-8921-F7A88ED4A97C">
+      <Shortcut Id="RelayLink" Name="Relay" Target="[INSTALLFOLDER]Relay.exe" WorkingDirectory="INSTALLFOLDER" Icon="RelayIcon"/>
+      <RemoveFolder Id="CleanConfigs" Directory="ConfigDir" On="uninstall"/>
+      <RemoveFolder Id="CleanLists" Directory="ListsDir" On="uninstall"/>
+      <RemoveFolder Id="CleanEngine" Directory="EngineDir" On="uninstall"/>
+      <RemoveFolder Id="CleanLicenses" Directory="LicenseDir" On="uninstall"/>
+      <RemoveFolder Id="CleanRelay" Directory="INSTALLFOLDER" On="uninstall"/>
+      <RemoveFolder Id="CleanPrograms" Directory="ProgramsDir" On="uninstall"/>
+      <RegistryValue Root="HKCU" Key="Software\RelayDesktop\Installer" Name="Shortcut" Type="integer" Value="1" KeyPath="yes"/>
+      <RegistryValue Root="HKCU" Key="Software\RelayDesktop\Installer" Name="InstallFolder" Type="string" Value="[INSTALLFOLDER]"/>
+    </Component>
+    <ComponentGroup Id="PayloadFiles">
+      <?include $(var.Generated) ?>
+    </ComponentGroup>
+    <Feature Id="MainFeature" Title="Relay" Level="1"><ComponentGroupRef Id="PayloadFiles"/><ComponentRef Id="StartMenu"/></Feature>
+    <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER"/>
+    <UI>
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="InstallDirDlg" Order="10" Condition="NOT Installed"/>
+      <Publish Dialog="InstallDirDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="10"/>
+    </UI>
+  </Package>
+</Wix>
